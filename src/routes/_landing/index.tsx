@@ -141,10 +141,18 @@ function RouteComponent() {
             </div>
 
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-              <Button size="lg" className="h-10 items-center px-4 leading-3">
+              <Link
+                to="/app"
+                className={cn(
+                  buttonVariants({
+                    size: "lg",
+                    className: "h-10 items-center px-4 leading-3",
+                  })
+                )}
+              >
                 시작하기
                 <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
+              </Link>
 
               <Link
                 to="/quests"
@@ -656,14 +664,20 @@ function RouteComponent() {
             </p>
 
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button
-                size="lg"
-                variant="secondary"
-                className="h-10 rounded-xl bg-white px-7 text-primary hover:bg-white/90"
+              <Link
+                to="/app"
+                className={cn(
+                  buttonVariants({
+                    size: "lg",
+                    variant: "secondary",
+                    className:
+                      "h-10 rounded-xl bg-white px-7 text-primary hover:bg-white/90",
+                  })
+                )}
               >
                 무료로 첫 퀘스트 시작
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+              </Link>
 
               <Link
                 to="/parents"

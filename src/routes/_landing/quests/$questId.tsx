@@ -20,7 +20,7 @@ import {
 import { cn } from "cn"
 
 import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
 export const Route = createFileRoute("/_landing/quests/$questId")({
@@ -408,10 +408,18 @@ function QuestDetailPage() {
                   </div>
                 </div>
 
-                <Button className="mt-6 w-full rounded-xl" size="lg">
+                <Link
+                  to="/app"
+                  className={cn(
+                    buttonVariants({
+                      size: "lg",
+                      className: "mt-6 w-full rounded-xl",
+                    })
+                  )}
+                >
                   이 퀘스트 시작하기
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                  <ArrowRight className="ml-1 h-4 w-4" />
+                </Link>
 
                 <p className="mt-3 text-center text-xs text-muted-foreground">
                   시작하기 전에 준비물과 안전 안내를 확인해주세요.
