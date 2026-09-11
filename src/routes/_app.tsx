@@ -29,7 +29,7 @@ const benefits = [
 
 function AppLayout() {
   return (
-    <div className="relative min-h-dvh bg-[oklch(0.18_0.04_150)] lg:h-dvh lg:overflow-hidden">
+    <div className="relative min-h-dvh bg-[oklch(0.18_0.04_150)] xl:h-dvh xl:overflow-hidden">
       <MarketingPanel />
       <AppFrame />
     </div>
@@ -38,7 +38,7 @@ function AppLayout() {
 
 function MarketingPanel() {
   return (
-    <aside className="relative hidden overflow-hidden lg:flex lg:flex-col">
+    <aside className="relative hidden overflow-hidden xl:flex xl:flex-col">
       <div className="pointer-events-none absolute top-20 -left-32 size-112 rounded-full bg-primary/25 blur-3xl" />
       <div className="pointer-events-none absolute right-0 bottom-0 size-96 rounded-full bg-amber-300/10 blur-3xl" />
       <div className="pointer-events-none absolute top-[18%] right-[12%] size-28 rotate-12 rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur" />
@@ -118,7 +118,7 @@ function MarketingPanel() {
 
 function AppFrame() {
   return (
-    <main className="absolute top-0 right-[20%] bottom-0 left-[50%] z-10 min-w-107.5 overflow-y-auto bg-background">
+    <main className="absolute top-0 right-0 bottom-0 left-0 z-10 min-w-107.5 overflow-y-auto bg-background xl:right-[20%] xl:left-[50%]">
       <Outlet />
     </main>
   )
