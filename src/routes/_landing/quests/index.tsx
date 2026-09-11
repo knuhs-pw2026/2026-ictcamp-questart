@@ -24,7 +24,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 
-export const Route = createFileRoute("/quests/")({
+export const Route = createFileRoute("/_landing/quests/")({
   component: QuestsPage,
 })
 

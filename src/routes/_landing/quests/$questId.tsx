@@ -23,7 +23,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
-export const Route = createFileRoute("/quests/$questId")({
+export const Route = createFileRoute("/_landing/quests/$questId")({
   component: QuestDetailPage,
 })
 

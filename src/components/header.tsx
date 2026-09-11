@@ -63,10 +63,7 @@ export function Header() {
 
   const handleQuestStart = () => {
     setIsMobileMenuOpen(false)
-  }
-
-  const handleLogin = () => {
-    setIsMobileMenuOpen(false)
+    navigate({ to: "/app" })
   }
 
   return (
@@ -103,15 +100,6 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-9 px-4"
-            onClick={handleLogin}
-          >
-            로그인
-          </Button>
-
           <Button type="button" className="h-9 px-4" onClick={handleQuestStart}>
             퀘스트 시작
           </Button>
@@ -191,16 +179,6 @@ export function Header() {
             </nav>
 
             <div className="border-t bg-muted/30 p-4">
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
-                onClick={handleLogin}
-              >
-                <LogIn className="mr-2 size-4" />
-                로그인
-              </Button>
-
               <Button
                 type="button"
                 className="mt-2 w-full"

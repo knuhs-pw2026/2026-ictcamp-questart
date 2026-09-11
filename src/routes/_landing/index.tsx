@@ -26,7 +26,7 @@ import { cn } from "cn"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_landing/")({
   component: RouteComponent,
 })
 

@@ -9,104 +9,177 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ParentsRouteImport } from './routes/parents'
-import { Route as QuestsIndexRouteImport } from './routes/quests/index'
-import { Route as QuestsQuestIdRouteImport } from './routes/quests/$questId'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as LandingRouteImport } from './routes/_landing'
+import { Route as AppAppRouteImport } from './routes/_app/app'
+import { Route as LandingIndexRouteImport } from './routes/_landing/index'
+import { Route as LandingParentsRouteImport } from './routes/_landing/parents'
+import { Route as LandingQuestsIndexRouteImport } from './routes/_landing/quests/index'
+import { Route as LandingQuestsQuestIdRouteImport } from './routes/_landing/quests/$questId'
 
-const IndexRoute = IndexRouteImport.update({
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingRoute = LandingRouteImport.update({
+  id: '/_landing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAppRoute = AppAppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => AppRoute,
+} as any)
+const LandingIndexRoute = LandingIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LandingRoute,
 } as any)
-const ParentsRoute = ParentsRouteImport.update({
+const LandingParentsRoute = LandingParentsRouteImport.update({
   id: '/parents',
   path: '/parents',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LandingRoute,
 } as any)
-const QuestsIndexRoute = QuestsIndexRouteImport.update({
+const LandingQuestsIndexRoute = LandingQuestsIndexRouteImport.update({
   id: '/quests/',
   path: '/quests/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LandingRoute,
 } as any)
-const QuestsQuestIdRoute = QuestsQuestIdRouteImport.update({
+const LandingQuestsQuestIdRoute = LandingQuestsQuestIdRouteImport.update({
   id: '/quests/$questId',
   path: '/quests/$questId',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LandingRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/parents': typeof ParentsRoute
-  '/quests/$questId': typeof QuestsQuestIdRoute
-  '/quests/': typeof QuestsIndexRoute
+  '/': typeof LandingIndexRoute
+  '/app': typeof AppAppRoute
+  '/parents': typeof LandingParentsRoute
+  '/quests/$questId': typeof LandingQuestsQuestIdRoute
+  '/quests/': typeof LandingQuestsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/parents': typeof ParentsRoute
-  '/quests/$questId': typeof QuestsQuestIdRoute
-  '/quests': typeof QuestsIndexRoute
+  '/': typeof LandingIndexRoute
+  '/app': typeof AppAppRoute
+  '/parents': typeof LandingParentsRoute
+  '/quests/$questId': typeof LandingQuestsQuestIdRoute
+  '/quests': typeof LandingQuestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/parents': typeof ParentsRoute
-  '/quests/$questId': typeof QuestsQuestIdRoute
-  '/quests/': typeof QuestsIndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_landing': typeof LandingRouteWithChildren
+  '/_app/app': typeof AppAppRoute
+  '/_landing/parents': typeof LandingParentsRoute
+  '/_landing/': typeof LandingIndexRoute
+  '/_landing/quests/$questId': typeof LandingQuestsQuestIdRoute
+  '/_landing/quests/': typeof LandingQuestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/parents' | '/quests/$questId' | '/quests/'
+  fullPaths: '/' | '/app' | '/parents' | '/quests/$questId' | '/quests/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/parents' | '/quests/$questId' | '/quests'
-  id: '__root__' | '/' | '/parents' | '/quests/$questId' | '/quests/'
+  to: '/' | '/app' | '/parents' | '/quests/$questId' | '/quests'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_landing'
+    | '/_app/app'
+    | '/_landing/parents'
+    | '/_landing/'
+    | '/_landing/quests/$questId'
+    | '/_landing/quests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  ParentsRoute: typeof ParentsRoute
-  QuestsQuestIdRoute: typeof QuestsQuestIdRoute
-  QuestsIndexRoute: typeof QuestsIndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LandingRoute: typeof LandingRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_landing': {
+      id: '/_landing'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof LandingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/app': {
+      id: '/_app/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppAppRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_landing/': {
+      id: '/_landing/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LandingIndexRouteImport
+      parentRoute: typeof LandingRoute
     }
-    '/parents': {
-      id: '/parents'
+    '/_landing/parents': {
+      id: '/_landing/parents'
       path: '/parents'
       fullPath: '/parents'
-      preLoaderRoute: typeof ParentsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LandingParentsRouteImport
+      parentRoute: typeof LandingRoute
     }
-    '/quests/': {
-      id: '/quests/'
+    '/_landing/quests/': {
+      id: '/_landing/quests/'
       path: '/quests'
       fullPath: '/quests/'
-      preLoaderRoute: typeof QuestsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LandingQuestsIndexRouteImport
+      parentRoute: typeof LandingRoute
     }
-    '/quests/$questId': {
-      id: '/quests/$questId'
+    '/_landing/quests/$questId': {
+      id: '/_landing/quests/$questId'
       path: '/quests/$questId'
       fullPath: '/quests/$questId'
-      preLoaderRoute: typeof QuestsQuestIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LandingQuestsQuestIdRouteImport
+      parentRoute: typeof LandingRoute
     }
   }
 }
 
+interface AppRouteChildren {
+  AppAppRoute: typeof AppAppRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAppRoute: AppAppRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
+interface LandingRouteChildren {
+  LandingParentsRoute: typeof LandingParentsRoute
+  LandingIndexRoute: typeof LandingIndexRoute
+  LandingQuestsQuestIdRoute: typeof LandingQuestsQuestIdRoute
+  LandingQuestsIndexRoute: typeof LandingQuestsIndexRoute
+}
+
+const LandingRouteChildren: LandingRouteChildren = {
+  LandingParentsRoute: LandingParentsRoute,
+  LandingIndexRoute: LandingIndexRoute,
+  LandingQuestsQuestIdRoute: LandingQuestsQuestIdRoute,
+  LandingQuestsIndexRoute: LandingQuestsIndexRoute,
+}
+
+const LandingRouteWithChildren =
+  LandingRoute._addFileChildren(LandingRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  ParentsRoute: ParentsRoute,
-  QuestsQuestIdRoute: QuestsQuestIdRoute,
-  QuestsIndexRoute: QuestsIndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LandingRoute: LandingRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

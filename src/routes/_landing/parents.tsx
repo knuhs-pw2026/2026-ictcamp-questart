@@ -30,7 +30,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
-export const Route = createFileRoute("/parents")({
+export const Route = createFileRoute("/_landing/parents")({
   component: ParentsPage,
 })
 
