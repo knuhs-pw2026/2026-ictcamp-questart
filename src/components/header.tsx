@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, useNavigate } from "@tanstack/react-router"
-import { ArrowRight, Compass, LogIn, Menu, Sparkles } from "lucide-react"
+import { ArrowRight, Compass, Menu, Sparkles } from "lucide-react"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
