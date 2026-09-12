@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as LandingRouteImport } from './routes/_landing'
 import { Route as AppAppRouteImport } from './routes/_app/app'
+import { Route as AppAppLegacyRouteImport } from './routes/_app/app-legacy'
 import { Route as LandingIndexRouteImport } from './routes/_landing/index'
 import { Route as LandingParentsRouteImport } from './routes/_landing/parents'
 import { Route as LandingQuestsIndexRouteImport } from './routes/_landing/quests/index'
@@ -28,6 +29,11 @@ const LandingRoute = LandingRouteImport.update({
 const AppAppRoute = AppAppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAppLegacyRoute = AppAppLegacyRouteImport.update({
+  id: '/app-legacy',
+  path: '/app-legacy',
   getParentRoute: () => AppRoute,
 } as any)
 const LandingIndexRoute = LandingIndexRouteImport.update({
@@ -54,6 +60,7 @@ const LandingQuestsQuestIdRoute = LandingQuestsQuestIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof LandingIndexRoute
   '/app': typeof AppAppRoute
+  '/app-legacy': typeof AppAppLegacyRoute
   '/parents': typeof LandingParentsRoute
   '/quests/$questId': typeof LandingQuestsQuestIdRoute
   '/quests/': typeof LandingQuestsIndexRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof LandingIndexRoute
   '/app': typeof AppAppRoute
+  '/app-legacy': typeof AppAppLegacyRoute
   '/parents': typeof LandingParentsRoute
   '/quests/$questId': typeof LandingQuestsQuestIdRoute
   '/quests': typeof LandingQuestsIndexRoute
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_landing': typeof LandingRouteWithChildren
   '/_app/app': typeof AppAppRoute
+  '/_app/app-legacy': typeof AppAppLegacyRoute
   '/_landing/parents': typeof LandingParentsRoute
   '/_landing/': typeof LandingIndexRoute
   '/_landing/quests/$questId': typeof LandingQuestsQuestIdRoute
@@ -77,14 +86,16 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/app' | '/parents' | '/quests/$questId' | '/quests/'
+  fullPaths:
+    '/' | '/app' | '/app-legacy' | '/parents' | '/quests/$questId' | '/quests/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/app' | '/parents' | '/quests/$questId' | '/quests'
+  to: '/' | '/app' | '/app-legacy' | '/parents' | '/quests/$questId' | '/quests'
   id:
     | '__root__'
     | '/_app'
     | '/_landing'
     | '/_app/app'
+    | '/_app/app-legacy'
     | '/_landing/parents'
     | '/_landing/'
     | '/_landing/quests/$questId'
@@ -117,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppAppRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/app-legacy': {
+      id: '/_app/app-legacy'
+      path: '/app-legacy'
+      fullPath: '/app-legacy'
+      preLoaderRoute: typeof AppAppLegacyRouteImport
       parentRoute: typeof AppRoute
     }
     '/_landing/': {
@@ -152,10 +170,12 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppAppRoute: typeof AppAppRoute
+  AppAppLegacyRoute: typeof AppAppLegacyRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppAppRoute: AppAppRoute,
+  AppAppLegacyRoute: AppAppLegacyRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
